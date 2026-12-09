@@ -1027,3 +1027,7 @@ html:not(.js) .ls__layer { opacity: 1; }
 .finding__row { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); flex-wrap: wrap; }
 .finding__row .big-n { font-size: var(--size-number-m); line-height: 1; }
 .finding__row .body-text { margin: 0; max-width: 520px; font: var(--text-h5); }
+.finding__row { align-items: flex-start; gap: clamp(24px, 6vw, 96px); }
+.finding__stat { display: flex; flex-direction: column; gap: 8px; }
+.finding__stat .big-n { font-size: var(--size-number-m); line-height: 1; }
+.finding__bridge { margin: 8px 0 0; font-size: var(--size-body-m); line-height: var(--leading-body-m); }
