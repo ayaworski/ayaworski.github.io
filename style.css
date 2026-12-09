@@ -840,6 +840,13 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__note strong { font: var(--text-h5); letter-spacing: var(--track-h4); color: var(--fg-primary); }
 .hs__note .mono { color: var(--fg-muted); }
 .hs__hint { text-align: center; }
+/* hotspot cards take the hotspot blue so each card reads as part of its dot */
+.hs__note { background: var(--hotspot); color: var(--white); }
+.hs__note strong { color: var(--white); }
+.hs__note .mono { color: color-mix(in srgb, var(--white) 78%, var(--hotspot)); }
+.hs__note .hs__x { color: var(--white); }
+.hs__note .hs__x:hover { background: color-mix(in srgb, var(--white) 18%, transparent); color: var(--white); }
+.hs__note .hs__x:focus-visible { outline-color: var(--white); }
 @keyframes hs-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
 /* entry ping: when the pointer enters a screenshot, every hotspot plays the hover ripple once (script.js adds .is-pinging) */
 .hs__dot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--hotspot); opacity: 0; pointer-events: none; }
