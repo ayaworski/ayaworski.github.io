@@ -1022,3 +1022,8 @@ html:not(.js) .ls__layer { opacity: 1; }
 }
 
 .kis--calls .ki > .mono { margin-bottom: 4px; }
+/* Key finding callout (B2B Payments, prototype and test) */
+.finding { padding-top: 28px; border-top: 2px solid var(--border-line); display: flex; flex-direction: column; gap: 12px; }
+.finding__row { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); flex-wrap: wrap; }
+.finding__row .big-n { font-size: var(--size-number-m); line-height: 1; }
+.finding__row .body-text { margin: 0; max-width: 520px; font: var(--text-h5); }
