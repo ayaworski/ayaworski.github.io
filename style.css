@@ -1020,3 +1020,5 @@ html:not(.js) .ls__layer { opacity: 1; }
   .flow__row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .flow__compare { grid-template-columns: minmax(0, 1fr); }
 }
+
+.kis--calls .ki > .mono { margin-bottom: 4px; }
