@@ -840,13 +840,8 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__x:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .hs__note strong { font: var(--text-h5); letter-spacing: var(--track-h4); color: var(--fg-primary); }
 .hs__note .mono { color: var(--fg-muted); }
-/* hotspot cards in the hotspot blue: white text on --blue is about 4.7:1 (passes WCAG AA) */
-.hs__note { background: var(--hotspot); color: #fff; }
-.hs__note strong { color: #fff; }
-.hs__note .mono { color: rgba(255,255,255,.82); }
-.hs__note .hs__x { color: rgba(255,255,255,.85); }
-.hs__note .hs__x:hover { background: rgba(255,255,255,.18); color: #fff; }
-.hs__note .hs__x:focus-visible { outline-color: #fff; }   /* the default focus ring would disappear against the blue */
+/* hotspot cards: white fill with a hotspot-blue border and offset shadow, so the card reads as part of its dot */
+.hs__note { border-color: var(--hotspot); box-shadow: 5px 5px 0 var(--hotspot); }
 .hs__hint { text-align: center; }
 @keyframes hs-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
 /* entry ping: when the pointer enters a screenshot, every hotspot plays the hover ripple once (script.js adds .is-pinging) */
