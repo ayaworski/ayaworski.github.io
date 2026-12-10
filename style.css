@@ -28,7 +28,7 @@
   --bg-overlay: color-mix(in srgb, var(--ink) 82%, transparent);   /* lightbox / modal */
   /* Border */
   --border-primary: var(--ink);
-  --border-line: var(--slate);
+  --border-line: #666666;   /* pinlines and rules across the site: 60% black */
   --border-grid: #e0e8f3;   /* lines on every grid */
   --border-inverse: var(--mist);
   --border-inverse-subtle: #3a3a3a;
@@ -835,7 +835,7 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__note { padding-right: 46px; }
 .hs__x { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--fg-muted); transition: background .15s, color .15s; }
 .hs__x svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.hs__x:hover { background: var(--bg-accent-subtle); color: var(--fg-primary); }
+.hs__x:hover { color: var(--fg-primary); }   /* no fill on hover: the icon just darkens */
 .hs__x:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .hs__note strong { font: var(--text-h5); letter-spacing: var(--track-h4); color: var(--fg-primary); }
 .hs__note .mono { color: var(--fg-muted); }
@@ -871,9 +871,9 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .ki { display: flex; flex-direction: column; gap: 6px; }
 .kis .h-sub { font: var(--text-h5); }   /* H5 */
 @media (max-width: 900px) { .kis { grid-template-columns: minmax(0, 1fr); } }
-.kis--stats { padding-top: 0; border-top: 0; }   /* B2B Payments: no rule above the insights */
-.ki__stat { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--border-line); display: flex; align-items: baseline; gap: 8px; color: var(--fg-primary); font-size: var(--size-body-m); line-height: var(--leading-body-m); }   /* small test result under an insight, split from it by a pinline */
-.ki__n { font: 800 28px/1 var(--font-display); letter-spacing: var(--track-number); color: var(--fg-primary); }
+.stats--kis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }   /* stat pair on the Key insights grid: the second stat lines up with the second insight column */
+.stats--kis .stat { max-width: none; }
+@media (max-width: 900px) { .stats--kis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* insights stack here, so the pair just sits side by side */
 
 /* ---------- Screenshot carousel (customer / supplier views) ---------- */
 .hs__clip { overflow: hidden; height: 100%; border-radius: 12px; }   /* clips the sliding slides only, so hotspots can overhang the image */
