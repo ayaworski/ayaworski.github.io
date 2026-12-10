@@ -1042,4 +1042,4 @@ html:not(.js) .ls__layer { opacity: 1; }
 @media (max-width: 900px) { .finding__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .stat--lead > .stat__obj { margin: 10px 0 0; }   /* objective line under the problem stat; adds to the 14px flex gap */
-.stat--lead > .stat__sub { font: var(--text-h5); margin: 0 0 -6px; }   /* subheadline above the problem stat, H5 like the insight titles */
+.stat--lead > .stat__sub { font: var(--text-h5); margin: 0; }   /* subheadline above the problem stat, H5 like the insight titles */
