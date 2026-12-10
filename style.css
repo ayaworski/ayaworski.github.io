@@ -825,7 +825,7 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__dot::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--hotspot); opacity: 0; pointer-events: none; }
 .hs__dot:hover::before, .hs__dot:focus-visible::before { animation: hs-pulse 1.3s ease-out infinite; }
 .hs__dot:hover { transform: translate(-50%, -50%) scale(1.15); }
-.hs__dot[aria-expanded="true"] { background: var(--fg-primary); box-shadow: 0 0 0 2px var(--fg-primary), 0 4px 10px rgba(0,0,0,.3); }
+.hs__dot[aria-expanded="true"] { background: var(--hotspot); box-shadow: 0 0 0 2px var(--hotspot), 0 4px 10px rgba(30,60,140,.35); }
 .hs__dot[aria-expanded="true"]::before { animation: none; opacity: 0; }
 .hs__dot:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .hs__note {
