@@ -35,7 +35,7 @@
   /* Interaction */
   --focus: var(--blue);     /* keyboard focus outlines */
   --pen: #2446b8;           /* ballpoint-blue ink for hand-drawn annotations: the homepage hero loop, arrow and note */
-  --hotspot: var(--blue);   /* screenshot hotspot dots */
+  --hotspot: var(--pen);    /* screenshot hotspot dots, hotspot card borders and eyebrows */
   /* Effects */
   /* Shape */
   --radius-control: 16px;   /* every bordered control: buttons, pills, icon buttons, carousel arrows, zoom bar */
@@ -842,6 +842,7 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__note .mono { color: var(--fg-muted); }
 /* hotspot cards: white fill with a hotspot-blue border and offset shadow, so the card reads as part of its dot */
 .hs__note { border-color: var(--hotspot); box-shadow: 5px 5px 0 var(--hotspot); }
+.hs__note .mono { color: var(--hotspot); }
 .hs__hint { text-align: center; }
 @keyframes hs-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
 /* entry ping: when the pointer enters a screenshot, every hotspot plays the hover ripple once (script.js adds .is-pinging) */
