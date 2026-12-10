@@ -1041,4 +1041,4 @@ html:not(.js) .ls__layer { opacity: 1; }
 .finding__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 56px); }
 @media (max-width: 900px) { .finding__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.stat__obj { margin-top: 20px; }   /* objective line under the problem stat */
+.stat--lead > .stat__obj { margin: 10px 0 0; }   /* objective line under the problem stat; adds to the 14px flex gap */
