@@ -632,6 +632,7 @@ footer .pill:hover { background: var(--bg-inverse-hover); color: var(--fg-invers
 .stats--row .stat { flex: 1 1 0; min-width: 0; }
 .stat--lead { gap: 14px; }
 .stat--lead > p { margin: 0 0 6px; }   /* a lead sentence above the big number */
+.stat--lead > .stat__obj { margin: 10px 0 0; }   /* the objective line under the big number */
 .stats--row .stat:only-child { max-width: 760px; }   /* a lone stat runs as wide as the paragraph above it */
 .principles-l { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 32px; gap: 24px; }
 .principles-l > div { display: flex; flex-direction: column; gap: 10px; }
@@ -839,6 +840,13 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__x:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .hs__note strong { font: var(--text-h5); letter-spacing: var(--track-h4); color: var(--fg-primary); }
 .hs__note .mono { color: var(--fg-muted); }
+/* hotspot cards in the hotspot blue: white text on --blue is about 4.7:1 (passes WCAG AA) */
+.hs__note { background: var(--hotspot); color: #fff; }
+.hs__note strong { color: #fff; }
+.hs__note .mono { color: rgba(255,255,255,.82); }
+.hs__note .hs__x { color: rgba(255,255,255,.85); }
+.hs__note .hs__x:hover { background: rgba(255,255,255,.18); color: #fff; }
+.hs__note .hs__x:focus-visible { outline-color: #fff; }   /* the default focus ring would disappear against the blue */
 .hs__hint { text-align: center; }
 @keyframes hs-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
 /* entry ping: when the pointer enters a screenshot, every hotspot plays the hover ripple once (script.js adds .is-pinging) */
@@ -868,6 +876,9 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .ki { display: flex; flex-direction: column; gap: 6px; }
 .kis .h-sub { font: var(--text-h5); }   /* H5 */
 @media (max-width: 900px) { .kis { grid-template-columns: minmax(0, 1fr); } }
+.stats--kis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }   /* stat pair on the Key insights grid: the second stat lines up with the second insight column */
+.stats--kis .stat { max-width: none; }
+@media (max-width: 900px) { .stats--kis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* insights stack here, so the pair just sits side by side */
 
 /* ---------- Screenshot carousel (customer / supplier views) ---------- */
 .hs__clip { overflow: hidden; height: 100%; border-radius: 12px; }   /* clips the sliding slides only, so hotspots can overhang the image */
@@ -993,3 +1004,32 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 html:not(.js) .ls__layer { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ls__layer { opacity: 1; } }
 
+
+/* Payment-follows-fulfillment diagram (B2B Payments, reframing) */
+.flow .fig__frame { display: flex; justify-content: center; }
+.flow__card { width: min(100%, 880px); background: var(--bg-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-shot); padding: clamp(20px, 3vw, 36px); box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
+.flow__head, .flow__body { display: grid; grid-template-columns: 1fr 3fr; gap: 0 20px; }
+.flow__head { color: var(--fg-muted); padding-bottom: 10px; border-bottom: 1px solid var(--border-grid); }
+.flow__headcols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; padding: 0 16px 0 38px; }
+.flow__order { display: flex; flex-direction: column; gap: 4px; justify-content: center; padding: 16px; border: 2px solid var(--border-primary); border-radius: 16px; align-self: center; }
+.flow__order strong { font: var(--text-h4); }
+.flow__order span:last-child { font-size: 14px; color: var(--fg-muted); }
+.flow__rows { list-style: none; margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 10px; border-left: 2px solid var(--border-primary); position: relative; }
+.flow__row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: center; padding: 12px 16px; background: var(--bg-grid); border-radius: 12px; position: relative; }
+.flow__row::before { content: ""; position: absolute; left: -22px; top: 50%; width: 22px; border-top: 2px solid var(--border-primary); }
+.flow__cell { display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.35; }
+.flow__cell span { color: var(--fg-muted); font-size: 14px; }
+.flow__pay { justify-self: start; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--border-primary); font-size: 14px; font-weight: 500; }
+.flow__pay--now { background: var(--bg-accent); }
+.flow__compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 18px; border-top: 1px solid var(--border-grid); }
+.flow__compare p { margin: 0; font-size: 15px; line-height: 1.45; }
+.flow__compare .mono { display: block; margin-bottom: 6px; }
+@media (max-width: 720px) {
+  .flow__head { display: none; }
+  .flow__body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .flow__order { align-self: start; }
+  .flow__row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .flow__compare { grid-template-columns: minmax(0, 1fr); }
+}
+
+.kis--calls .ki > .mono { margin-bottom: 4px; }
