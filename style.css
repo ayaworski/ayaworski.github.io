@@ -840,6 +840,13 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__note strong { font: var(--text-h5); letter-spacing: var(--track-h4); color: var(--fg-primary); }
 .hs__note .mono { color: var(--fg-muted); }
 .hs__hint { text-align: center; }
+/* hotspot cards take the hotspot blue so each card reads as part of its dot */
+.hs__note { background: var(--hotspot); color: var(--white); }
+.hs__note strong { color: var(--white); }
+.hs__note .mono { color: color-mix(in srgb, var(--white) 78%, var(--hotspot)); }
+.hs__note .hs__x { color: var(--white); }
+.hs__note .hs__x:hover { background: color-mix(in srgb, var(--white) 18%, transparent); color: var(--white); }
+.hs__note .hs__x:focus-visible { outline-color: var(--white); }
 @keyframes hs-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
 /* entry ping: when the pointer enters a screenshot, every hotspot plays the hover ripple once (script.js adds .is-pinging) */
 .hs__dot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--hotspot); opacity: 0; pointer-events: none; }
@@ -993,3 +1000,45 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 html:not(.js) .ls__layer { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ls__layer { opacity: 1; } }
 
+
+/* Payment-follows-fulfillment diagram (B2B Payments, reframing) */
+.flow .fig__frame { display: flex; justify-content: center; }
+.flow__card { width: min(100%, 880px); background: var(--bg-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-shot); padding: clamp(20px, 3vw, 36px); box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; }
+.flow__head, .flow__body { display: grid; grid-template-columns: 1fr 3fr; gap: 0 20px; }
+.flow__head { color: var(--fg-muted); padding-bottom: 10px; border-bottom: 1px solid var(--border-grid); }
+.flow__headcols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; padding: 0 16px 0 38px; }
+.flow__order { display: flex; flex-direction: column; gap: 4px; justify-content: center; padding: 16px; border: 2px solid var(--border-primary); border-radius: 16px; align-self: center; }
+.flow__order strong { font: var(--text-h4); }
+.flow__order span:last-child { font-size: 14px; color: var(--fg-muted); }
+.flow__rows { list-style: none; margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 10px; border-left: 2px solid var(--border-primary); position: relative; }
+.flow__row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: center; padding: 12px 16px; background: var(--bg-grid); border-radius: 12px; position: relative; }
+.flow__row::before { content: ""; position: absolute; left: -22px; top: 50%; width: 22px; border-top: 2px solid var(--border-primary); }
+.flow__cell { display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.35; }
+.flow__cell span { color: var(--fg-muted); font-size: 14px; }
+.flow__pay { justify-self: start; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--border-primary); font-size: 14px; font-weight: 500; }
+.flow__pay--now { background: var(--bg-accent); }
+.flow__compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 18px; border-top: 1px solid var(--border-grid); }
+.flow__compare p { margin: 0; font-size: 15px; line-height: 1.45; }
+.flow__compare .mono { display: block; margin-bottom: 6px; }
+@media (max-width: 720px) {
+  .flow__head { display: none; }
+  .flow__body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .flow__order { align-self: start; }
+  .flow__row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .flow__compare { grid-template-columns: minmax(0, 1fr); }
+}
+
+.kis--calls .ki > .mono { margin-bottom: 4px; }
+/* Key finding callout (B2B Payments, prototype and test) */
+.finding { padding-top: 28px; border-top: 2px solid var(--border-line); display: flex; flex-direction: column; gap: 12px; }
+.finding__row { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); flex-wrap: wrap; }
+.finding__row .big-n { font-size: var(--size-number-m); line-height: 1; }
+.finding__row .body-text { margin: 0; max-width: 520px; font: var(--text-h5); }
+.finding__row { align-items: flex-start; gap: clamp(24px, 6vw, 96px); }
+.finding__stat { display: flex; flex-direction: column; gap: 8px; }
+.finding__stat .big-n { font-size: var(--size-number-m); line-height: 1; }
+.finding__bridge { margin: 8px 0 0; font-size: var(--size-body-m); line-height: var(--leading-body-m); }
+.finding__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(24px, 4vw, 56px); }
+@media (max-width: 900px) { .finding__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.stat--lead > .stat__obj { margin: 10px 0 0; }   /* objective line under the problem stat; adds to the 14px flex gap */
