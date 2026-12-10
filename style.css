@@ -632,7 +632,6 @@ footer .pill:hover { background: var(--bg-inverse-hover); color: var(--fg-invers
 .stats--row .stat { flex: 1 1 0; min-width: 0; }
 .stat--lead { gap: 14px; }
 .stat--lead > p { margin: 0 0 6px; }   /* a lead sentence above the big number */
-.stat--lead > .stat__obj { margin: 10px 0 0; }   /* the objective line under the big number */
 .stats--row .stat:only-child { max-width: 760px; }   /* a lone stat runs as wide as the paragraph above it */
 .principles-l { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 32px; gap: 24px; }
 .principles-l > div { display: flex; flex-direction: column; gap: 10px; }
