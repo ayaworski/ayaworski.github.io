@@ -871,7 +871,8 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .ki { display: flex; flex-direction: column; gap: 6px; }
 .kis .h-sub { font: var(--text-h5); }   /* H5 */
 @media (max-width: 900px) { .kis { grid-template-columns: minmax(0, 1fr); } }
-.ki__stat { margin: 10px 0 0; display: flex; align-items: baseline; gap: 8px; color: var(--fg-muted); font-size: var(--size-body-m); line-height: var(--leading-body-m); }   /* small test result under an insight */
+.kis--stats { padding-top: 0; border-top: 0; }   /* B2B Payments: no rule above the insights */
+.ki__stat { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--border-line); display: flex; align-items: baseline; gap: 8px; color: var(--fg-primary); font-size: var(--size-body-m); line-height: var(--leading-body-m); }   /* small test result under an insight, split from it by a pinline */
 .ki__n { font: 800 28px/1 var(--font-display); letter-spacing: var(--track-number); color: var(--fg-primary); }
 
 /* ---------- Screenshot carousel (customer / supplier views) ---------- */
