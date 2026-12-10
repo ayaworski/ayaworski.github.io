@@ -871,9 +871,8 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .ki { display: flex; flex-direction: column; gap: 6px; }
 .kis .h-sub { font: var(--text-h5); }   /* H5 */
 @media (max-width: 900px) { .kis { grid-template-columns: minmax(0, 1fr); } }
-.stats--kis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }   /* stat pair on the Key insights grid: the second stat lines up with the second insight column */
-.stats--kis .stat { max-width: none; }
-@media (max-width: 900px) { .stats--kis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* insights stack here, so the pair just sits side by side */
+.ki__stat { margin: 10px 0 0; display: flex; align-items: baseline; gap: 8px; color: var(--fg-muted); font-size: var(--size-body-m); line-height: var(--leading-body-m); }   /* small test result under an insight */
+.ki__n { font: 800 28px/1 var(--font-display); letter-spacing: var(--track-number); color: var(--fg-primary); }
 
 /* ---------- Screenshot carousel (customer / supplier views) ---------- */
 .hs__clip { overflow: hidden; height: 100%; border-radius: 12px; }   /* clips the sliding slides only, so hotspots can overhang the image */
