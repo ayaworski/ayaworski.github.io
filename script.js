@@ -744,6 +744,11 @@
         slides.forEach((s, k) => { s.setAttribute('aria-hidden', String(k !== i)); s.inert = k !== i; });
         dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
         cap.textContent = slides[i].dataset.label;
+        if (slides[i].dataset.note) {                              /* optional small note under the caption */
+          const note = document.createElement('span'); note.className = 'hs__cap-note'; note.textContent = slides[i].dataset.note; cap.append(' ', note);
+        }
+        const hsBlock = car.closest('.hs');                        /* side copy and badge swap with the slide (data-copy="n") */
+        if (hsBlock) $$('[data-copy]', hsBlock).forEach(c => { c.hidden = Number(c.dataset.copy) !== i; });
         view.dataset.slide = i;
         $$('.hs__note', car).forEach(n => { n.hidden = true; });           /* close any open note when the view changes */
         $$('.hs__dot', car).forEach(d => d.setAttribute('aria-expanded', 'false'));
@@ -760,6 +765,21 @@
         if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
       });
       go(0, false);
+      /* the arrows sit on the grid panel's left and right edges, centred on the screenshot (see .grid-bg .hs__arrow in style.css).
+         Offsets ignore the reveal transform, so the numbers hold while a panel animates in. */
+      const prev = $('.hs__arrow--prev', car), panel = prev.closest('.grid-bg'), clip = $('.hs__clip', car);
+      if (panel) {
+        const off = e => { let x = 0, y = 0; for (; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
+        const place = () => {
+          const box = prev.offsetParent; if (!box) return;
+          const b = off(box), p = off(panel), c = off(clip);
+          box.style.setProperty('--car-y', Math.round(c.y - b.y + clip.offsetHeight / 2) + 'px');
+          box.style.setProperty('--car-l', Math.round(p.x - b.x) + 'px');
+          box.style.setProperty('--car-r', Math.round(b.x + box.offsetWidth - p.x - panel.offsetWidth) + 'px');
+        };
+        place();
+        if ('ResizeObserver' in window) new ResizeObserver(place).observe(panel);
+      }
     });
 
     /* ---------- Annotated screens (hotspots) ---------- */

@@ -839,9 +839,7 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__x:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .hs__note strong { font: var(--text-h5); letter-spacing: var(--track-h4); color: var(--fg-primary); }
 .hs__note .mono { color: var(--fg-muted); }
-/* hotspot cards: white fill with a hotspot-blue border and offset shadow, so the card reads as part of its dot */
-.hs__note { border-color: var(--hotspot); box-shadow: 5px 5px 0 var(--hotspot); }
-.hs__note .mono { color: var(--hotspot); }
+/* hotspot cards: neutral, white fill with the primary border, offset shadow and a muted eyebrow; only the dots carry the hotspot blue (Andrew, 2026-12-11) */
 .hs__hint { text-align: center; }
 @keyframes hs-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
 /* entry ping: when the pointer enters a screenshot, every hotspot plays the hover ripple once (script.js adds .is-pinging) */
@@ -1028,3 +1026,54 @@ html:not(.js) .ls__layer { opacity: 1; }
 }
 
 .kis--calls .ki > .mono { margin-bottom: 4px; }
+
+/* Marketplace delivery: a grid panel spanning the content width. Each slide pairs a screen with an always-open hotspot card,
+   joined by a dot and a dotted leader line (as in the case study decks) */
+.dl { width: 100%; padding: clamp(24px, 3.5vw, 48px); box-sizing: border-box; border-radius: 24px; overflow: hidden; }
+.dl .hs__clip { border-radius: 0; overflow: hidden; }
+.dl .hs__track { align-items: stretch; }
+.dl__stage { display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 8px 8px 8px 0; box-sizing: border-box; }
+.dl__shot { position: relative; flex: 0 0 68%; }
+.dl__shot .zoomable { display: block; width: 100%; background: none; box-shadow: none; }
+.dl__shot img { display: block; width: 100%; height: auto; background: none; }
+.dl__dot { position: absolute; left: var(--x); top: var(--y); z-index: 2; width: 16px; height: 16px; box-sizing: border-box; transform: translate(-50%, -50%); background: var(--bg-surface); border: 3px solid var(--border-primary); border-radius: 50%; }   /* neutral, like the cards; the dot sits on the screen edge so it never covers content */
+.dl__line { position: absolute; left: var(--x); top: var(--y); width: calc(100% * 71 / 68 - var(--x)); height: 4px; transform: translateY(-50%); pointer-events: none;
+  background: radial-gradient(circle at 2px 2px, var(--border-primary) 1.6px, transparent 1.8px) 0 0 / 8px 4px repeat-x; }
+.dl__card { position: relative; z-index: 1; flex: 0 0 29%; box-sizing: border-box; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
+  background: var(--bg-surface); border: 2px solid var(--border-primary); border-radius: var(--radius-card); box-shadow: 5px 5px 0 var(--border-primary);
+  font-size: var(--size-body-s); line-height: var(--leading-body-s); color: var(--fg-primary); }
+.dl__cards { flex: 0 0 29%; display: flex; flex-direction: column; justify-content: space-around; align-self: stretch; gap: 20px; }
+.dl__cards .dl__card { flex: none; }
+.dl__card .mono { color: var(--fg-muted); }
+.dl__card strong { font: 800 17px/1.25 var(--font-display); letter-spacing: var(--track-h4); }   /* a step down from H5: the card stays secondary to the screen */
+.dl__trade { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border-line); }
+@media (max-width: 900px) {
+  .dl__stage { flex-direction: column; align-items: stretch; gap: 24px; padding: 0 8px 8px 0; }
+  .dl__shot { flex: none; }
+  .dl__line { display: none; }
+  .dl__card, .dl__cards { flex: none; }
+}
+
+/* Carousel arrows on the grid panel's left and right edges, centred on the screenshot, each one centred on the panel edge; the dots stay in the footer.
+   script.js sets --car-y (screenshot centre) and --car-l / --car-r (panel edges) on the arrows' positioned footer */
+.grid-bg .hs__arrow { position: absolute; z-index: 3; top: var(--car-y, 50%); margin-top: calc(var(--size-control) / -2); --car-hang: calc(var(--size-control) / 2); }
+.grid-bg .hs__arrow--prev { left: calc(var(--car-l, 0px) - var(--car-hang)); }
+.grid-bg .hs__arrow--next { right: calc(var(--car-r, 0px) - var(--car-hang)); }
+.fig__frame:has(.hs__arrow), .dl { overflow: visible; }
+/* Delivery carousel: no visible slide caption (the key decision card names the slide); the label stays for screen readers */
+.dl .hs__cap { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* three stat cards across (Marketplace opportunity); they stack only on phones */
+.cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .cards--3 { grid-template-columns: minmax(0, 1fr); } }
+/* 3 across: keep the numbers the size they were at 4 across (4-col content width = 0.75 x 3-col content width - 16px); only the cards grow */
+@media (min-width: 901px) { .cards--3 .big-n { font-size: min(var(--size-number-l), calc(24.75cqi - 5.3px)); } }
+/* solution side copy with several paragraphs: spacing comes from the column gap only */
+.hs__copy .body-text { margin: 0; }
+
+/* Solution: side copy that swaps with the carousel slide, and Shipped / Concept status badges (match the Marketplace deck) */
+.hs__copy-s { display: flex; flex-direction: column; gap: 16px; }
+.hs__copy-s[hidden] { display: none; }
+.chip--status { display: inline-flex; align-items: center; gap: 6px; }
+.chip--status svg { width: 14px; height: 14px; flex: none; }
+.chip--shipped { background: var(--lime); box-shadow: 2px 2px 0 var(--border-primary); }
+.chip--concept { background: var(--bg-surface); }
