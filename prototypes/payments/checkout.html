@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="checkout.css?v=20261120cibc" />
+    <link rel="stylesheet" href="checkout.css?v=20261216split10" />
   </head>
 
   <body class="co">
@@ -33,7 +33,16 @@
       <main class="co-main">
         <div class="co-main__inner">
           <section class="co-payment" aria-labelledby="co-title">
-            <h1 id="co-title">Checkout</h1>
+            <div class="co-payment__head">
+              <h1 id="co-title">Checkout</h1>
+                <label class="co-split">
+                  <span class="co-switch">
+                    <input type="checkbox" role="switch" id="split-switch" tabindex="-1" aria-readonly="true" />
+                    <span class="co-switch__track" aria-hidden="true"></span>
+                  </span>
+                  <span class="co-split__text">Split payment by delivery</span>
+                </label>
+            </div>
 
             <div class="co-payment__body">
               <!-- Wallet -->
@@ -158,6 +167,10 @@
                         <input id="nc-zip" autocomplete="off" />
                         <span class="co-field__err" data-err="nc-zip"></span>
                       </div>
+                      <label class="co-save">
+                        <input type="checkbox" class="co-check" id="nc-save" />
+                        <span>Save payment method for later</span>
+                      </label>
                     </form>
                   </div>
                 </div>
@@ -644,13 +657,14 @@
           }
         };
         var touched = {};
+        var savePress = false; // true while the save checkbox is being pressed, so the field it pulls focus from isn't validated
         function checkField(id) { return setErr(id, CHECKS[id]()); }
         Object.keys(CHECKS).forEach(function (id) {
           var input = $('#' + id);
           var errEl = $('[data-err=' + id + ']');
           errEl.id = 'err-' + id;
           input.setAttribute('aria-describedby', errEl.id);
-          input.addEventListener('blur', function () { touched[id] = true; checkField(id); });
+          input.addEventListener('blur', function () { if (savePress) return; touched[id] = true; checkField(id); });
           input.addEventListener('input', function () { if (touched[id]) checkField(id); });
           input.addEventListener('input', updateSubmit);
         });
@@ -697,6 +711,15 @@
           selectCard(btn);
         }
         newCard.addEventListener('submit', function (e) { e.preventDefault(); });
+        // Pressing the save checkbox must not blur the focused field (that would show its error and shift the layout under the click).
+        // Split payment switch is display-only: stays off, never toggles.
+        $('#split-switch').addEventListener('click', function (e) { e.preventDefault(); });
+        $('.co-save').addEventListener('pointerdown', function () {
+          savePress = true;
+          var done = function () { setTimeout(function () { savePress = false; }, 0); document.removeEventListener('pointerup', done); document.removeEventListener('pointercancel', done); };
+          document.addEventListener('pointerup', done);
+          document.addEventListener('pointercancel', done);
+        });
 
         /* ---------- Deliveries ---------- */
         function labelled(label, value) {
