@@ -722,8 +722,23 @@
       stage.addEventListener('pointerup', up);
       stage.addEventListener('pointercancel', up);
 
-      $$('[data-zoom-src]').forEach(el => el.addEventListener('click', () =>
-        window.openLightbox(el.dataset.zoomSrc, el.dataset.zoomAlt, el)));
+      /* A "Full screen" link in each screenshot's top-right corner opens the viewer (the image itself isn't clickable).
+         One link per annotated screenshot; in a carousel it opens the slide on screen. */
+      const hosts = new Set($$('[data-zoom-src]').map(el => el.closest('.dl') || el.closest('.hs__shot') || el));
+      hosts.forEach(host => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'proto__full shot__full'; b.setAttribute('aria-label', 'Open image full screen');
+        b.innerHTML = 'Full screen <span aria-hidden="true">↗</span>';
+        b.addEventListener('click', e => {
+          e.stopPropagation();
+          const zs = $$('[data-zoom-src]', host);
+          const el = zs.find(z => !z.closest('[aria-hidden="true"]')) || zs[0] || host;
+          window.openLightbox(el.dataset.zoomSrc, el.dataset.zoomAlt, b);
+        });
+        const bar = document.createElement('div');                /* sits on the grid background, above the screenshot */
+        bar.className = 'shot__bar'; bar.appendChild(b);
+        if (host.classList.contains('dl')) host.prepend(bar); else host.before(bar);
+      });
     }
 
     /* ---------- Screenshot carousels (customer / supplier views) ---------- */
@@ -873,26 +888,66 @@
         });
       });
 
+      let pick = null;
       let current = tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
       const select = tab => {
         current = tab;
         tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        if (pick) { pick.value = tabs.indexOf(tab); fitPick(); }
         loadFrame(frame, view, tab.dataset.src);
         frame.title = tab.textContent.trim() + ' prototype';
       };
       tabs.forEach(t => t.addEventListener('click', () => select(t)));
+      /* Phones: the tabs wrap onto several lines, so a dropdown stands in for them (CSS shows one or the other) */
+      pick = document.createElement('select');
+      pick.className = 'proto__select'; pick.setAttribute('aria-label', 'Choose a prototype');
+      tabs.forEach((t, k) => pick.add(new Option(t.textContent.trim(), k)));
+      /* size the dropdown to the chosen title so the chevron sits right beside it (browsers without field-sizing) */
+      const fitPick = () => {
+        if (CSS.supports('field-sizing', 'content')) return;
+        const m = document.createElement('span');
+        m.className = 'proto__select'; m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;padding:0;width:auto;display:inline-block';
+        m.textContent = pick.options[pick.selectedIndex].text;
+        proto.appendChild(m); pick.style.width = m.offsetWidth + 'px'; m.remove();
+      };
+      pick.value = tabs.indexOf(current);
+      pick.addEventListener('change', () => select(tabs[+pick.value]));
+      $('.proto__tabs', proto).after(pick);
+      fitPick();
       loadFrame(frame, view, current.dataset.src);
 
       // Full-screen modal
       const modal = $('#proto-modal');
       const mView = $('.modal__view', modal), mFrame = $('iframe', modal), mLabel = $('.modal__label', modal);
+      const multi = tabs.length > 1, side = multi ? 2 * (44 + 20) : 0;   /* room for the arrows either side */
       const mSize = () => {
-        const sc = Math.min((innerWidth - 48) / W, (innerHeight - 48 - 56) / H, 1);
+        const sc = Math.min((innerWidth - 48 - side) / W, (innerHeight - 48 - 56) / H, 1);
         mView.style.width = Math.round(W * sc) + 'px';
         mView.style.height = Math.round(H * sc) + 'px';
         mFrame.style.transform = `scale(${sc})`;
       };
-      const onKey = e => { if (e.key === 'Escape') closeModal(); };
+      /* Carousel arrows in full screen step through the prototype tabs, and keep the page's tabs in step */
+      const show = tab => {
+        loadFrame(mFrame, mView, tab.dataset.src);
+        mLabel.textContent = tab.textContent.trim();
+      };
+      const step = d => {
+        const next = tabs[(tabs.indexOf(current) + d + tabs.length) % tabs.length];
+        select(next);
+        show(next);
+      };
+      if (multi) [['prev', -1, 'Previous prototype', 'M9 2L4 7l5 5'], ['next', 1, 'Next prototype', 'M5 2l5 5-5 5']].forEach(([k, d, label, path]) => {
+        const a = document.createElement('button');
+        a.type = 'button'; a.className = 'hs__arrow modal__arrow modal__arrow--' + k; a.setAttribute('aria-label', label);
+        a.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="' + path + '"/></svg>';
+        a.addEventListener('click', () => step(d));
+        $('.modal__box', modal).appendChild(a);
+      });
+      const onKey = e => {
+        if (e.key === 'Escape') closeModal();
+        else if (multi && e.key === 'ArrowLeft') step(-1);
+        else if (multi && e.key === 'ArrowRight') step(1);
+      };
       const closeModal = () => {
         modal.hidden = true;
         removeEventListener('keydown', onKey);
@@ -902,8 +957,7 @@
         $('.proto__full', proto).focus();
       };
       $('.proto__full', proto).addEventListener('click', () => {
-        loadFrame(mFrame, mView, current.dataset.src);
-        mLabel.textContent = current.textContent.trim();
+        show(current);
         modal.hidden = false;
         mSize();
         addEventListener('keydown', onKey);

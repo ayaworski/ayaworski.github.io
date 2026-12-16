@@ -640,10 +640,10 @@ footer .pill:hover { background: var(--bg-inverse-hover); color: var(--fg-invers
 .principles-w .mono { color: var(--fg-muted); min-height: 1.2em; line-height: 1.2; }
 
 .zoomable {
-  all: unset; display: block; box-sizing: border-box; cursor: zoom-in; position: relative; width: 100%;
+  display: block; box-sizing: border-box; position: relative; width: 100%;
   border-radius: 16px; overflow: hidden;
 }
-.zoomable:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.shot__bar { display: flex; justify-content: flex-end; margin: -4px 0 12px; }   /* "Full screen" text link above each screenshot, styled like the prototype's */
 .zoomable img { width: 100%; height: 100%; object-fit: cover; }
 
 /* figure (marketplace) */
@@ -694,11 +694,32 @@ footer .pill:hover { background: var(--bg-inverse-hover); color: var(--fg-invers
 }
 .proto__tab[aria-selected="true"]::before, .proto__tab:hover::before { opacity: 1; }
 .proto__tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.proto__full {
-  all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; box-sizing: border-box;
-  font: var(--text-mono); text-transform: uppercase; letter-spacing: var(--track-mono);
+.proto__select { display: none; }   /* phones: the tabs become a dropdown (built in script.js) */
+@media (max-width: 640px) {
+  .proto__tabs { display: none; }
+  .proto__select {   /* reads as the tab title plus a chevron; tapping anywhere on it opens the native picker */
+    display: block; appearance: none; -webkit-appearance: none; margin: 0; min-width: 0; height: 32px; padding: 0 22px 0 2px; box-sizing: content-box; field-sizing: content;
+    font: var(--text-mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--fg-primary);
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 5l5 5 5-5' fill='none' stroke='%23111' stroke-width='2.25'/%3E%3C/svg%3E") no-repeat right 0 center / 12px;
+    border: 0; border-radius: 0; cursor: pointer;
+  }
+  .proto__select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .proto__row { flex-wrap: nowrap; }
+  .proto__bar { padding-top: 64px; }   /* the "Click me" hint sits just above the title, its arrow stopping short of it */
+  .proto__hint { top: 12px; }
+  .proto__row { padding-bottom: 8px; }
 }
-.proto__full:hover { background: var(--bg-accent-subtle); }
+.proto__full {
+  all: unset; cursor: pointer; position: relative; isolation: isolate; display: flex; align-items: center; gap: 8px; padding: 4px 2px; margin-right: 10px; box-sizing: border-box;
+  font: var(--text-mono); text-transform: uppercase; letter-spacing: var(--track-mono); white-space: nowrap;
+}
+.proto__full::before {   /* hover: the same highlighter stroke as the prototype tabs */
+  content: ''; position: absolute; left: -4px; right: -10px; top: 42%; bottom: 0; z-index: -1;
+  background: var(--bg-accent); border-radius: 3px 12px 6px 9px / 7px 4px 9px 3px; transform: rotate(-1.2deg);
+  opacity: 0; transition: opacity .15s;
+}
+.proto__full:hover::before { opacity: 1; }
+.proto__full:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .laptop { width: 100%; max-width: none; margin: -8px auto 0; display: flex; flex-direction: column; align-items: center; }
 .laptop__screen { width: 100%; box-sizing: border-box; padding: 2.2% 2.2% 2.6%; background: #0d0d0f; border-radius: 22px 22px 10px 10px; box-shadow: 0 0 0 2px #2b2b2e, 0 30px 60px -20px rgba(26,26,26,.45); position: relative; }
 .laptop__notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 13%; height: 2.4%; min-height: 10px; background: #0d0d0f; border-radius: 0 0 8px 8px; z-index: 2; }
@@ -741,6 +762,9 @@ footer .pill:hover { background: var(--bg-inverse-hover); color: var(--fg-invers
 .modal { padding: 24px; }
 .modal__box { position: relative; display: flex; flex-direction: column; gap: 12px; }
 .modal__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--fg-inverse); }
+.modal .modal__arrow { position: absolute; top: calc(50% + 28px); margin-top: calc(var(--size-control) / -2); z-index: 2; }   /* carousel arrows beside the full-screen prototype, centred on it (below the 56px bar) */
+.modal .modal__arrow--prev { left: calc(-1 * var(--size-control) - 20px); }
+.modal .modal__arrow--next { right: calc(-1 * var(--size-control) - 20px); }
 .modal__view { position: relative; background: var(--bg-surface); border: 2px solid var(--border-primary); overflow: hidden; }
 body.locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 
