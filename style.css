@@ -658,7 +658,10 @@ footer .pill:hover { background: var(--bg-inverse-hover); color: var(--fg-invers
 .quote { margin: 0; max-width: 880px; padding: 4px 0 4px clamp(20px, 2.4vw, 32px); border-left: 6px solid var(--border-line); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
 .quote blockquote { margin: 0; font: var(--text-callout); letter-spacing: var(--track-h4); text-wrap: pretty; }
 .quote figcaption { display: flex; flex-direction: column; gap: 4px; }
-.quote figcaption span:first-child { font: var(--text-body-m-bold); }
+.quote figcaption > span:first-child, .quote__name { font: var(--text-body-m-bold); }
+.quote figcaption:has(.quote__photo) { flex-direction: row; align-items: center; gap: 16px; }
+.quote__photo { width: 64px; height: 64px; flex: none; border-radius: 12px; object-fit: cover; }
+.quote__who { display: flex; flex-direction: column; gap: 4px; }
 
 /* ---------- Prototype viewer ---------- */
 /* Full-bleed to the page's visible width. 100cqw is .over's width (see .over below), which excludes the scrollbar,
