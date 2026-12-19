@@ -622,6 +622,7 @@ footer .pill:hover { background: var(--bg-inverse-hover); color: var(--fg-invers
 @media (max-width: 480px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 
 .ch { display: flex; flex-direction: column; gap: clamp(32px, 4vw, 48px); }
+#the-solution .ch__top:has(.quotes) + .hs-list { margin-top: clamp(16px, 2vw, 24px); }   /* 50% more room under the Solution quote: 48px becomes 72px on desktop */
 .ch__top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px clamp(32px, 5vw, 80px); }
 .ch__main { flex: 1 1 480px; max-width: 880px; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 48px); }
 .ch__head { display: flex; flex-direction: column; gap: 20px; }
