@@ -76,6 +76,7 @@
   --text-h3: 800 var(--size-h3)/1.08 var(--font-display);
   --text-h4: 800 var(--size-h4)/1.15 var(--font-display);
   --text-h5: 800 var(--size-h5)/1.25 var(--font-display);
+  --text-h6: 700 16px/1.25 var(--font-display);   /* carousel slide headers */
   /* Numbers: data callouts (key results, stats), Archivo 800 */
   --size-number-l: clamp(48px, 7.2vw, 96px);    /* key result numbers (results cards cap it to fit: see .cards .big-n) */
   --size-number-m: clamp(32px, 4.22vw, 54px);   /* the stat beside a figure */
@@ -938,6 +939,12 @@ a.pager__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3p
 .hs__cap-note { display: block; margin-top: 2px; font: var(--text-body-s); color: var(--fg-muted); }
 .hs__foot .hs__pager { margin-left: auto; }
 /* caption on the left, carousel controls in the bottom-right corner of the grid panel; the controls drop below the caption when space is tight */
+/* Solution carousels: slide label is an H6 header (16px) top left above the screenshot (Full screen stays top right); dots centred under the image */
+.shot__bar--cap { justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 17px; }   /* 17px + the 3px the taller Full screen link adds under the H6 = 20px from H6 to image */
+.shot__bar--cap .hs__cap { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin: 0; text-align: left; font: var(--text-h6); letter-spacing: var(--track-h4); color: var(--fg-primary); }
+.shot__bar--cap .hs__cap-note { letter-spacing: normal; }
+#the-solution .hs__foot { justify-content: center; }
+#the-solution .hs__foot .hs__pager { margin: 0 auto; }
 .fig__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
 .fig__foot figcaption { flex: 1 1 320px; }
 .fig__foot .hs__pager { margin-left: auto; }
@@ -1072,7 +1079,7 @@ html:not(.js) .ls__layer { opacity: 1; }
 .dl__cards { flex: 0 0 29%; display: flex; flex-direction: column; justify-content: space-around; align-self: stretch; gap: 20px; }
 .dl__cards .dl__card { flex: none; }
 .dl__card .mono { color: var(--fg-muted); }
-.dl__card strong { font: 800 17px/1.25 var(--font-display); letter-spacing: var(--track-h4); }   /* a step down from H5: the card stays secondary to the screen */
+.dl__card strong { font: var(--text-h5); letter-spacing: var(--track-h4); }   /* H5 */
 .dl__trade { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border-line); }
 @media (max-width: 900px) {
   .dl__stage { flex-direction: column; align-items: stretch; gap: 24px; padding: 0 8px 8px 0; }

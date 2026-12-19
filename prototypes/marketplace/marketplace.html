@@ -353,16 +353,16 @@
       /* ---------- Category tiles ---------- */
       // [name, image, count line] — six hero categories
       const cats = [
-        ['Women\'s tops',        'images/hero/tops.webp', null],
-        ['Women\'s bottoms',     'images/hero/bottoms.webp', null],
-        ['Women\'s footwear',    'images/stock/footwear.webp', null],
-        ['Women\'s accessories', 'images/stock/accessories.webp', null],
-        ['Women\'s jewelry',     'images/stock/jewelry-color.webp', null],
-        ['Women\'s outerwear',   'images/hero/outerwear.webp', null]
+        ['Women\'s tops',        'images/cats/cat-1.webp', '55 products, 9 brands'],
+        ['Women\'s bottoms',     'images/cats/cat-2.webp', '89 products, 7 brands'],
+        ['Women\'s footwear',    'images/cats/cat-3.webp', '88 products, 7 brands'],
+        ['Women\'s accessories', 'images/cats/cat-4.webp', '37 products, 9 brands'],
+        ['Women\'s jewelry',     'images/cats/cat-5.webp', '51 products, 9 brands'],
+        ['Women\'s outerwear',   'images/hero/outerwear.webp', '39 products, 5 brands']
       ];
       const catMeta = (t) => { const l = MP_CAT.productsFor(t); return `${l.length} products, ${new Set(l.map((p) => brandOf[p.name])).size} brands`; };
-      document.getElementById('cats').innerHTML = cats.map(([name, src]) => {
-        const count = catMeta(name);
+      document.getElementById('cats').innerHTML = cats.map(([name, src, line]) => {
+        const count = line || catMeta(name);
         return `<a class="mp-cat" href="marketplace-category.html?category=${encodeURIComponent(name)}"><div class="mp-cat__img"><img src="${src}" alt="" loading="lazy" /></div>
            <span class="mp-cat__name">${name}</span><span class="mp-cat__meta">${count}</span></a>`;
       }).join('');

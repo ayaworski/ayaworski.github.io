@@ -737,6 +737,13 @@
         });
         const bar = document.createElement('div');                /* sits on the grid background, above the screenshot */
         bar.className = 'shot__bar'; bar.appendChild(b);
+        const capCar = host.closest('#the-problem [data-car], #reframing-the-problem [data-car], #discovery-alignment [data-car], #the-solution [data-car]');   /* the slide label becomes a header, top left above the screenshot */
+        const headCap = capCar && capCar.querySelector('.hs__cap');
+        if (headCap) { bar.classList.add('shot__bar--cap'); bar.prepend(headCap); }
+        else if (host.closest('[data-head]')) {                    /* a single screenshot can name itself with data-head="…" */
+          const h = document.createElement('p'); h.className = 'hs__cap'; h.textContent = host.closest('[data-head]').dataset.head;
+          bar.classList.add('shot__bar--cap'); bar.prepend(h);
+        }
         if (host.classList.contains('dl')) host.prepend(bar); else host.before(bar);
       });
     }
