@@ -35,7 +35,7 @@
   /* Interaction */
   --focus: var(--blue);     /* keyboard focus outlines */
   --pen: #2446b8;           /* ballpoint-blue ink for hand-drawn annotations: the homepage hero loop, arrow and note */
-  --hotspot: var(--pen);    /* screenshot hotspot dots, hotspot card borders and eyebrows */
+  --hotspot: #3b6fd8;      /* screenshot hotspot dots, hotspot card borders and eyebrows (Andrew, 2026-12-19) */
   /* Effects */
   /* Shape */
   --radius-control: 16px;   /* every bordered control: buttons, pills, icon buttons, carousel arrows, zoom bar */
